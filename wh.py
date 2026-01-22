@@ -1285,11 +1285,11 @@ def generate_dashboard_script():
     
     # --- Post-Process JS Injection: Embed Logo ---
     try:
-        logo_path = os.path.join(os.path.dirname(__file__), "src", "logo.png")
+        logo_path = os.path.join(os.path.dirname(__file__), "src", "logolimon.ico")
         if os.path.exists(logo_path):
             with open(logo_path, "rb") as img_file:
                 b64_data = base64.b64encode(img_file.read()).decode('utf-8')
-                img_tag = f'<img src="data:image/png;base64,{{b64_data}}" style="height: 24px; width: auto; margin-right: 8px;">'
+                img_tag = f'<img src="data:image/x-icon;base64,{{b64_data}}" style="height: 24px; width: auto; margin-right: 8px;">'
                 script = script.replace("__APP_LOGO__", img_tag)
         else:
             # Fallback to emoji if logo not found
